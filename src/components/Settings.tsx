@@ -8,11 +8,41 @@ import {
   Database,
   Settings as SettingsIcon,
   Globe,
-  Palette
+  Palette,
+  Save,
+  Download
 } from 'lucide-react';
 
 export default function Settings() {
   const { user } = useAuth();
+
+  const handleSettingClick = (settingName: string) => {
+    // Implement actual setting functionality
+    console.log(`Opening ${settingName} settings`);
+    alert(`${settingName} settings will be implemented in the next version.`);
+  };
+
+  const handleExportData = () => {
+    // Export user data
+    const userData = {
+      user: user,
+      exportDate: new Date().toISOString(),
+      claims: JSON.parse(localStorage.getItem('claims') || '[]').filter((claim: any) => 
+        user?.role === 'admin' || user?.role === 'it_manager' || user?.role === 'ceo' || user?.role === 'finance'
+          ? true 
+          : claim.userId === user?.id
+      )
+    };
+    
+    const dataStr = JSON.stringify(userData, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `claims-data-${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const settingSections = [
     {
@@ -97,6 +127,7 @@ export default function Settings() {
                   {section.items.map((item) => (
                     <button
                       key={item.name}
+                      onClick={() => handleSettingClick(item.name)}
                       className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors group"
                     >
                       <div className="flex items-center justify-between">
@@ -121,6 +152,28 @@ export default function Settings() {
             </div>
           );
         })}
+      </div>
+
+      {/* Data Export Section */}
+      <div className="mt-8 bg-white rounded-xl shadow-sm border border-gray-100">
+        <div className="px-6 py-4 border-b border-gray-200">
+          <div className="flex items-center">
+            <Download className="h-5 w-5 text-gray-400 mr-3" />
+            <h3 className="text-lg font-semibold text-gray-900">Data Export</h3>
+          </div>
+        </div>
+        <div className="p-6">
+          <p className="text-gray-600 mb-4">
+            Export your claims data for backup or analysis purposes.
+          </p>
+          <button
+            onClick={handleExportData}
+            className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+          >
+            <Download className="h-4 w-4 mr-2" />
+            Export Claims Data
+          </button>
+        </div>
       </div>
 
       {/* Current User Info */}

@@ -17,15 +17,15 @@ export const initializeData = async () => {
     
     const users = [
       { id: '1', email: 'admin@company.com', name: 'System Admin', role: 'admin', department: 'IT', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '2', email: 'itmanager@company.com', name: 'John Smith', role: 'it_manager', department: 'IT', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '3', email: 'ceo@company.com', name: 'Sarah Johnson', role: 'ceo', department: 'Executive', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '4', email: 'finance@company.com', name: 'Mike Chen', role: 'finance', department: 'Finance', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '5', email: 'alice@company.com', name: 'Alice Brown', role: 'employee', department: 'Marketing', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '6', email: 'bob@company.com', name: 'Bob Wilson', role: 'employee', department: 'Sales', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '7', email: 'carol@company.com', name: 'Carol Davis', role: 'employee', department: 'HR', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '8', email: 'david@company.com', name: 'David Miller', role: 'employee', department: 'Development', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '9', email: 'emma@company.com', name: 'Emma Garcia', role: 'employee', department: 'Design', password: 'password123', createdAt: new Date().toISOString() },
-      { id: '10', email: 'frank@company.com', name: 'Frank Martinez', role: 'employee', department: 'Operations', password: 'password123', createdAt: new Date().toISOString() },
+      { id: '2', email: 'itmanager@company.com', name: 'John Smith', role: 'it_manager', department: 'IT', password: 'password123', phone: '+1234567890', createdAt: new Date().toISOString() },
+      { id: '3', email: 'ceo@company.com', name: 'Sarah Johnson', role: 'ceo', department: 'Executive', password: 'password123', phone: '+1234567891', createdAt: new Date().toISOString() },
+      { id: '4', email: 'finance@company.com', name: 'Mike Chen', role: 'finance', department: 'Finance', password: 'password123', phone: '+1234567892', createdAt: new Date().toISOString() },
+      { id: '5', email: 'alice@company.com', name: 'Alice Brown', role: 'employee', department: 'Marketing', password: 'password123', phone: '+1234567893', createdAt: new Date().toISOString() },
+      { id: '6', email: 'bob@company.com', name: 'Bob Wilson', role: 'employee', department: 'Sales', password: 'password123', phone: '+1234567894', createdAt: new Date().toISOString() },
+      { id: '7', email: 'carol@company.com', name: 'Carol Davis', role: 'employee', department: 'HR', password: 'password123', phone: '+1234567895', createdAt: new Date().toISOString() },
+      { id: '8', email: 'david@company.com', name: 'David Miller', role: 'employee', department: 'Development', password: 'password123', phone: '+1234567896', createdAt: new Date().toISOString() },
+      { id: '9', email: 'emma@company.com', name: 'Emma Garcia', role: 'employee', department: 'Design', password: 'password123', phone: '+1234567897', createdAt: new Date().toISOString() },
+      { id: '10', email: 'frank@company.com', name: 'Frank Martinez', role: 'employee', department: 'Operations', password: 'password123', phone: '+1234567898', createdAt: new Date().toISOString() },
     ];
 
     const hashedUsers = await Promise.all(users.map(async (user) => ({

@@ -9,7 +9,8 @@ import {
   X,
   Building2,
   Bell,
-  Search
+  Search,
+  History
 } from 'lucide-react';
 
 // Mock user for demo
@@ -31,6 +32,7 @@ export default function Layout({ children, currentPage = 'dashboard', onPageChan
   const navigation = [
     { name: 'Dashboard', id: 'dashboard', icon: LayoutDashboard },
     { name: 'Claims', id: 'claims', icon: FileText },
+    { name: 'History', id: 'history', icon: History },
     ...(user?.role === 'admin' ? [{ name: 'Users', id: 'users', icon: Users }] : []),
     { name: 'Settings', id: 'settings', icon: Settings },
   ];

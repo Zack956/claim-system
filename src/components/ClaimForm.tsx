@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useClaims } from '../contexts/ClaimContext';
-import { X, Upload, FileText } from 'lucide-react';
+import { X, Upload, FileText, Trash2 } from 'lucide-react';
 import { Claim } from '../types';
 
 interface ClaimFormProps {
@@ -17,6 +17,7 @@ export default function ClaimForm({ onClose }: ClaimFormProps) {
     priority: 'medium' as Claim['priority'],
     attachments: [] as string[],
   });
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -24,10 +25,21 @@ export default function ClaimForm({ onClose }: ClaimFormProps) {
     setIsSubmitting(true);
 
     try {
+      // Convert files to base64 for storage
+      const attachments = await Promise.all(
+        uploadedFiles.map(async (file) => {
+          return new Promise<string>((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result as string);
+            reader.readAsDataURL(file);
+          });
+        })
+      );
+
       const claimData = {
         ...formData,
         amount: parseFloat(formData.amount),
-        attachments: formData.attachments,
+        attachments,
       };
 
       submitClaim(claimData);
@@ -37,6 +49,21 @@ export default function ClaimForm({ onClose }: ClaimFormProps) {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    const validFiles = files.filter(file => {
+      const isValidType = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg'].includes(file.type);
+      const isValidSize = file.size <= 10 * 1024 * 1024; // 10MB
+      return isValidType && isValidSize;
+    });
+    
+    setUploadedFiles(prev => [...prev, ...validFiles]);
+  };
+
+  const removeFile = (index: number) => {
+    setUploadedFiles(prev => prev.filter((_, i) => i !== index));
   };
 
   const categories = [
@@ -155,7 +182,7 @@ export default function ClaimForm({ onClose }: ClaimFormProps) {
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Attachments
                 </label>
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colors">
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-gray-400 transition-colors cursor-pointer">
                   <Upload className="mx-auto h-12 w-12 text-gray-400" />
                   <div className="mt-2">
                     <p className="text-sm text-gray-600">
@@ -167,9 +194,35 @@ export default function ClaimForm({ onClose }: ClaimFormProps) {
                     type="file"
                     multiple
                     accept=".pdf,.png,.jpg,.jpeg"
-                    className="hidden"
+                    onChange={handleFileUpload}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
                 </div>
+                
+                {/* Display uploaded files */}
+                {uploadedFiles.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-sm font-medium text-gray-700">Uploaded Files:</p>
+                    {uploadedFiles.map((file, index) => (
+                      <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center">
+                          <FileText className="h-4 w-4 text-gray-400 mr-2" />
+                          <span className="text-sm text-gray-700">{file.name}</span>
+                          <span className="text-xs text-gray-500 ml-2">
+                            ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFile(index)}
+                          className="text-red-500 hover:text-red-700 transition-colors"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

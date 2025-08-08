@@ -6,6 +6,7 @@ import Dashboard from './components/Dashboard';
 import Claims from './components/Claims';
 import Users from './components/Users';
 import Settings from './components/Settings';
+import ClaimHistory from './components/ClaimHistory';
 import { useState } from 'react';
 
 export default function App() {
@@ -40,6 +41,8 @@ function MainContent() {
         return <Dashboard />;
       case 'claims':
         return <Claims />;
+      case 'history':
+        return <ClaimHistory />;
       case 'users':
         return user.role === 'admin' ? <Users /> : <Dashboard />;
       case 'settings':
